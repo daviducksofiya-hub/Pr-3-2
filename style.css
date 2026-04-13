@@ -1,0 +1,83 @@
+/* Загальні стилі */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Блоки */
+.block {
+    display: inline-block;
+    width: 25%;
+    height: 80vh;
+    padding: 20px;
+    vertical-align: top;
+    border: 1px solid black;
+}
+
+/* Забираємо зайві межі */
+.block:nth-child(1) {
+    border-right: none;
+}
+.block:nth-child(2) {
+    border-right: none;
+}
+.block:nth-child(3) {
+    border-right: none;
+}
+
+/* Нумерація */
+.block h2::before {
+    content: attr(data-num) ". ";
+    font-weight: bold;
+}
+
+/* Список */
+ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+/* Кастомні маркери */
+li::before {
+    content: "✔ ";
+    color: green;
+}
+
+/* Парні елементи */
+li:nth-child(even) {
+    color: red;
+}
+
+/* Вирівнювання */
+h2, li {
+    margin-left: 10px;
+}
+
+/* Адаптив */
+@media (max-width: 800px) {
+    .block {
+        width: 50%;
+    }
+}
+
+@media (max-width: 500px) {
+    .block {
+        width: 100%;
+    }
+}
